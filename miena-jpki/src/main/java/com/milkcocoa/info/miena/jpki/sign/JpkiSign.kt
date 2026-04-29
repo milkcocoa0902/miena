@@ -29,5 +29,5 @@ import kotlin.experimental.and
 class JpkiSign: Jpki<StrPin>() {
     override val certificatePublicKeyEF: ByteArray = byteArrayOf(0x00, 0x01)
     override val certificatePrivateKeyEF: ByteArray = byteArrayOf(0x00, 0x1A)
-    override val pinCodeEF: ByteArray = byteArrayOf(0x00, 0x1B)
+    override val pinCodeElementFile: ByteArray = byteArrayOf(0x00, 0x1B)
 }

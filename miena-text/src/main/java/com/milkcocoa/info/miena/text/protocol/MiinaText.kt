@@ -32,21 +32,23 @@ interface MienaText<PIN: Pin>: Miena<PIN> {
                 0x08
             )
 
-    val basicInformationElementFile: ByteArray get() = byteArrayOf(0x00, 0x05)
-    val certificateElementFile: ByteArray get() = byteArrayOf(0x00, 0x04)
-    val signatureElementFile: ByteArray get() = byteArrayOf(0x00, 0x03)
+    val basicInformationEF: ByteArray get() = byteArrayOf(0x00, 0x05)
+    val certificateEF: ByteArray get() = byteArrayOf(0x00, 0x04)
+    val signatureEF: ByteArray get() = byteArrayOf(0x00, 0x03)
+    val basicAttrsEF: ByteArray? get() = null
+    val personalNumberEF: ByteArray? get() = null
 
 
     fun selectBasicInfo(tag: Tag){
-        selectEF(tag, basicInformationElementFile)
+        selectEF(tag, basicInformationEF)
     }
 
     fun selectCertificate(tag: Tag){
-        selectEF(tag, certificateElementFile)
+        selectEF(tag, certificateEF)
     }
 
     fun selectSignature(tag: Tag){
-        selectEF(tag, signatureElementFile)
+        selectEF(tag, signatureEF)
     }
 
     fun readSignature(tag: Tag): CardSignature

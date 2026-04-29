@@ -5,12 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.milkcocoa.info.miena.text.support"
-    compileSdk = 34
+    namespace = "com.milkcocoa.info.miena.text"
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 24
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -33,13 +32,10 @@ android {
     // }
 }
 
-dependencies {
+kotlin{
+    jvmToolchain(11)
+}
 
+dependencies {
     implementation(project(":miena"))
-    implementation(libs.core.ktx)
-    implementation(libs.appcompat)
-    implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.ext.junit)
-    androidTestImplementation(libs.espresso.core)
 }

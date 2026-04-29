@@ -32,8 +32,11 @@ interface MiinaJpki<PIN : Pin> : Miena<PIN> {
 
 
 
-    fun selectCertificatePublicKey(tag: Tag)
+    val certificatePublicKeyEF: ByteArray
+    val certificatePrivateKeyEF: ByteArray
+
+    fun selectCertificatePublicKey(tag: Tag) = selectEF(tag, certificatePublicKeyEF)
     fun readCertificatePublicKey(tag: Tag): X509Certificate
     fun computeSignature(tag: Tag, data: ByteArray): ByteArray
-    fun selectCertificatePrivateKey(tag: Tag)
+    fun selectCertificatePrivateKey(tag: Tag) = selectEF(tag, certificatePrivateKeyEF)
 }

@@ -2,9 +2,7 @@ package com.milkcocoa.info.miena.jpki
 
 import android.nfc.Tag
 import com.milkcocoa.info.miena.jpki.protocol.MiinaJpki
-import com.milkcocoa.info.miena.adpu.Adpu
 import com.milkcocoa.info.miena.adpu.ApduCommand
-import com.milkcocoa.info.miena.adpu.CommandAdpu
 import com.milkcocoa.info.miena.jpki.authenticate.JpkiAuth
 import com.milkcocoa.info.miena.jpki.sign.JpkiSign
 import com.milkcocoa.info.miena.pin.Pin
@@ -27,9 +25,6 @@ import java.security.cert.X509Certificate
  *
  */
 abstract class Jpki<PIN: Pin> : MiinaJpki<PIN> {
-    abstract val certificatePublicKeyEF: ByteArray
-    abstract val certificatePrivateKeyEF: ByteArray
-
     override fun readCertificatePublicKey(tag: Tag): X509Certificate {
         return tag.isoDep().critical { adpu ->
             val preloadResponse = adpu.transceive(ApduCommand.ReadBinary(
@@ -65,20 +60,6 @@ abstract class Jpki<PIN: Pin> : MiinaJpki<PIN> {
 
             return@critical response.data
         }
-    }
-
-
-
-    override fun selectCertificatePublicKey(tag: Tag) {
-        selectEF(tag, certificatePublicKeyEF)
-    }
-
-    override fun selectPin(tag: Tag) {
-        selectEF(tag, pinCodeEF)
-    }
-
-    override fun selectCertificatePrivateKey(tag: Tag) {
-        selectEF(tag, certificatePrivateKeyEF)
     }
 }
 
