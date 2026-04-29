@@ -4,7 +4,7 @@ import java.security.InvalidParameterException
 
 abstract class Pin(val code: String, min: Int, max: Int){
     init{
-        if(code.length < min || max < code.length){
+        if(code.length !in min..max){
             if(min == max){
                 throw InvalidParameterException("PINは${min}桁で指定してください")
             }else{

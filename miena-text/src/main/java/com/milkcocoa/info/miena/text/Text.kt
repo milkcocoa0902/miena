@@ -2,7 +2,7 @@ package com.milkcocoa.info.miena.text
 
 import android.nfc.Tag
 import android.util.Log
-import com.milkcocoa.info.miena.protocol.text.MienaText
+import com.milkcocoa.info.miena.text.protocol.MienaText
 import com.milkcocoa.info.miena.adpu.Adpu
 import com.milkcocoa.info.miena.adpu.CommandAdpu
 import com.milkcocoa.info.miena.entity.BasicInfo
@@ -12,7 +12,6 @@ import com.milkcocoa.info.miena.util.Extension.toByteArray
 import com.milkcocoa.info.miena.util.Extension.toHexString
 import com.milkcocoa.info.miena.util.IsoDepUtil.critical
 import com.milkcocoa.info.miena.util.IsoDepUtil.isoDep
-import kotlin.math.sign
 
 /**
  * TextSupport
@@ -24,10 +23,6 @@ import kotlin.math.sign
  *
  */
 abstract class Text<PIN: Pin>: MienaText<PIN> {
-    override fun selectBasicInfo(tag: Tag) {
-        selectEF(tag, byteArrayOf(0x00, 0x05))
-    }
-
     override fun readBasicInfo(tag: Tag): BasicInfo {
         return tag.isoDep().critical {isoDep->
             val adpu = Adpu(isoDep)
@@ -86,10 +81,6 @@ abstract class Text<PIN: Pin>: MienaText<PIN> {
         }
     }
 
-    override fun selectCertificate(tag: Tag) {
-        selectEF(tag, byteArrayOf(0x00, 0x04))
-    }
-
     override fun readCertificate(tag: Tag) {
         tag.isoDep().critical {isoDep->
             val adpu = Adpu(isoDep)
@@ -121,11 +112,6 @@ abstract class Text<PIN: Pin>: MienaText<PIN> {
             }
         }
     }
-
-    override fun selectSignature(tag: Tag) {
-        selectEF(tag, byteArrayOf(0x00, 0x03))
-    }
-
     override fun readSignature(tag: Tag) : CardSignature{
         return tag.isoDep().critical {isoDep->
             val adpu = Adpu(isoDep)
@@ -179,30 +165,5 @@ abstract class Text<PIN: Pin>: MienaText<PIN> {
             )
         }
     }
-
-
-    final override fun selectAP(tag: Tag) {
-        tag.isoDep().critical { isoDep ->
-            val selectFileAdpu = CommandAdpu(
-                CLA = 0x00,
-                INS = 0xA4.toByte(),
-                P1 = 0x04,
-                P2 = 0x0C,
-                Lc = byteArrayOf(0x0A),
-                DF = byteArrayOf(
-                    0xD3.toByte(),
-                    0x92.toByte(),
-                    0x10.toByte(),
-                    0x00,
-                    0x31,
-                    0x00,
-                    0x01,
-                    0x01,
-                    0x04,
-                    0x08
-                )
-            )
-            Adpu(isoDep).transceive(selectFileAdpu)
-        }
-    }
 }
+
