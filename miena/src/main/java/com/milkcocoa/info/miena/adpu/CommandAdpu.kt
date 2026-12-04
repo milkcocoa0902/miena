@@ -30,8 +30,8 @@ sealed interface ApduCommand{
         override val INS: Byte = 0xA4.toByte()
         override val P1: Byte = 0x04
         override val P2: Byte = 0x0C
-        override val Lc: ByteArray = DF.size.toByteArray()
-        override val Le: ByteArray = byteArrayOf(0x00)
+        override val Lc: ByteArray = byteArrayOf(DF.size.toByte())
+        override val Le: ByteArray = byteArrayOf()
     }
 
     data class SelectElement(
@@ -41,8 +41,8 @@ sealed interface ApduCommand{
         override val INS: Byte = 0xA4.toByte()
         override val P1: Byte = 0x02
         override val P2: Byte = 0x0C
-        override val Lc: ByteArray = DF.size.toByteArray()
-        override val Le: ByteArray = byteArrayOf(0x00)
+        override val Lc: ByteArray = byteArrayOf(DF.size.toByte())
+        override val Le: ByteArray = byteArrayOf()
     }
 
     data class ReadBinary(
