@@ -53,7 +53,6 @@ abstract class Jpki<PIN: Pin> : MiinaJpki<PIN> {
             val digestInfo = Sha1(data = data).digestInfo()
 
             val response = apdu.transceive(ApduCommand.ComputeSignature(
-                Lc = byteArrayOf(digestInfo.size.toByte()),
                 DF = digestInfo,
                 Le = byteArrayOf(0x00)
             ))
