@@ -1,9 +1,10 @@
 package com.milkcocoa.info.miena.text.scope
 
+
 import android.nfc.Tag
-import com.milkcocoa.info.miena.text.protocol.MienaTextNumber
 import com.milkcocoa.info.miena.pin.MyNumberPin
-import com.milkcocoa.info.miena.text.Text
+import com.milkcocoa.info.miena.text.MienaText
+import com.milkcocoa.info.miena.text.capability.PersonalNumberReadable
 
 /**
  * TextSupportNumber
@@ -14,7 +15,10 @@ import com.milkcocoa.info.miena.text.Text
 /**
  *
  */
-class TextNumber: Text<MyNumberPin>(), MienaTextNumber {
+class TextNumber: MienaText<MyNumberPin>, PersonalNumberReadable {
     override val pinCodeElementFile: ByteArray = byteArrayOf(0x00, 0x14)
     override val personalNumberEF: ByteArray = byteArrayOf(0x00, 0x01)
+    override fun selectPersonalNumber(tag: Tag) {
+        selectEF(tag, personalNumberEF)
+    }
 }

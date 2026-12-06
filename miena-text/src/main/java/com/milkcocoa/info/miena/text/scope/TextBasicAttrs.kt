@@ -1,9 +1,9 @@
 package com.milkcocoa.info.miena.text.scope
 
 import android.nfc.Tag
-import com.milkcocoa.info.miena.text.protocol.MienaTextBasicAttrs
 import com.milkcocoa.info.miena.pin.ComplexPin
-import com.milkcocoa.info.miena.text.Text
+import com.milkcocoa.info.miena.text.MienaText
+import com.milkcocoa.info.miena.text.capability.BasicAttrsReadable
 
 /**
  * TextSupportBasicAttrs
@@ -14,7 +14,10 @@ import com.milkcocoa.info.miena.text.Text
 /**
  *
  */
-class TextBasicAttrs: Text<ComplexPin>(), MienaTextBasicAttrs {
+class TextBasicAttrs: MienaText<ComplexPin>, BasicAttrsReadable {
     override val pinCodeElementFile: ByteArray = byteArrayOf(0x00, 0x15)
     override val basicAttrsEF: ByteArray = byteArrayOf(0x00, 0x02)
+    override fun selectBasicAttrs(tag: Tag) {
+        selectEF(tag, basicAttrsEF)
+    }
 }
