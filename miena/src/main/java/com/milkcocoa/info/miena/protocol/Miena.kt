@@ -3,7 +3,6 @@ package com.milkcocoa.info.miena.protocol
 import android.nfc.Tag
 import com.milkcocoa.info.miena.adpu.Adpu
 import com.milkcocoa.info.miena.adpu.ApduCommand
-import com.milkcocoa.info.miena.adpu.CommandAdpu
 import com.milkcocoa.info.miena.exception.NoVerifyCountRemainsException
 import com.milkcocoa.info.miena.pin.Pin
 import com.milkcocoa.info.miena.util.IsoDepUtil.critical
@@ -36,14 +35,6 @@ interface Miena<PIN: Pin> {
         if(addr.size != 2) throw IllegalArgumentException("")
 
         tag.isoDep().critical { apdu ->
-            val selectFile = CommandAdpu(
-                CLA = 0x00,
-                INS = 0xA4.toByte(),
-                P1 = 0x02,
-                P2 = 0x0C,
-                Lc = byteArrayOf(0x02),
-                DF = addr
-            )
             apdu.transceive(ApduCommand.SelectElement(
                 DF = addr,
             ))
@@ -56,19 +47,12 @@ interface Miena<PIN: Pin> {
         tag.isoDep().critical { apdu->
             apdu.transceive(ApduCommand.Verify(
                 DF = pin.toByteArray(),
-                Lc = byteArrayOf(pin.length().toByte())
             ))
         }
     }
 
     fun verifyCountRemains(tag: Tag): Int{
         return tag.isoDep().critical { apdu->
-            val verifyAdpu = CommandAdpu(
-                CLA = 0x00,
-                INS = 0x20,
-                P1 = 0x00,
-                P2 = 0x80.toByte()
-            )
             val response = apdu.transceive(
                 ApduCommand.Verify(
                     DF = byteArrayOf(),
